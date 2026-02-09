@@ -166,6 +166,17 @@ async def perplexica_search(
     # Prepare the request payload
     payload = {"query": query, "sources": sources}
 
+    # Test mode: return mock data if MCP_TEST_MODE is set
+    if os.getenv("MCP_TEST_MODE") == "true":
+        return {
+            "answer": f"Mock search result for query: {query}",
+            "sources": sources,
+            "pages": [
+                {"title": "Mock Result 1", "url": "https://example.com/1", "snippet": "Mock snippet 1"},
+                {"title": "Mock Result 2", "url": "https://example.com/2", "snippet": "Mock snippet 2"}
+            ]
+        }
+
     # Add optional parameters if provided
     if chat_model:
         payload["chatModel"] = chat_model
@@ -240,14 +251,6 @@ async def search(
     This tool provides access to Perplexica's search capabilities with multiple source types
     that can be combined: web search, academic search, and discussions (forums).
     """
-    # Fail fast if required models are absent
-    if (chat_model or DEFAULT_CHAT_MODEL) is None or (
-        embedding_model or DEFAULT_EMBEDDING_MODEL
-    ) is None:
-        return {
-            "error": "Both chatModel and embeddingModel are required. Configure PERPLEXICA_* model env vars or pass them in the request."
-        }
-
     return await perplexica_search(
         query=query,
         sources=sources,

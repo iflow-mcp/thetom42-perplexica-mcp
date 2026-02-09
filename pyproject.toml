@@ -3,12 +3,12 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "perplexica-mcp"
+name = "iflow-mcp_thetom42-perplexica-mcp"
 version = "0.3.6"
 description = "A Model Context Protocol (MCP) server that provides search functionality using Perplexica's AI-powered search engine"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 authors = [
   {name = "thetom42", email = "thetom42@gmail.com"}
 ]
@@ -41,7 +41,7 @@ Issues = "https://github.com/thetom42/perplexica-mcp/issues"
 Documentation = "https://github.com/thetom42/perplexica-mcp#readme"
 
 [project.scripts]
-perplexica-mcp = "perplexica_mcp:main"
+perplexica-mcp = "iflow_mcp_thetom42_perplexica_mcp:main"
 
 [project.optional-dependencies]
 dev = [
@@ -53,7 +53,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/perplexica_mcp"]
+packages = ["src/iflow_mcp_thetom42_perplexica_mcp"]
 
 [tool.hatch.build.targets.sdist]
 include = [
